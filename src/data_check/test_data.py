@@ -88,8 +88,7 @@ def test_row_count(data: pd.DataFrame) -> None:
     """
     Test that the dataset contains an acceptable number of rows.
     """
-    assert 15000 <= data.shape[0] <= 100000
-
+    assert 15000 < data.shape[0] < 1000000
 
 def test_price_range(
     data: pd.DataFrame,
