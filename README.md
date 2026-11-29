@@ -6,6 +6,94 @@ to be retrained with the same cadence, necessitating an end-to-end pipeline that
 
 In this project you will build such a pipeline.
 
+## Completed Project Overview
+This project implements a reproducible, end to end machine learning pipeline for predicting short-term retal prices in New York City. 
+
+## Technology Used 
+### Technologies Used
+
+Python 3.13
+MLflow
+Weights & Biases (W&B)
+Hydra
+Scikit-learn
+Pandas and NumPy
+Pytest
+Conda
+Git and GitHub
+
+### Pipeline Components
+
+1. Data acquisition
+2. Exploratory data analysis
+3. Basic data cleaning
+4. Automated data validation
+5. Training, validation, and test data splitting
+6. Random forest regression
+7. Hyperparameter optimization
+8. Model artifact export
+9. Held-out model evaluation
+
+### Optimized Model Parameters
+
+| Parameter | Value |
+|---|---|
+| n_estimators | 200 |
+| max_depth | 15 |
+| min_samples_split | 4 |
+| min_samples_leaf | 3 |
+| max_features | 0.5 |
+| max_tfidf_features | 5 |
+| criterion | squared_error |
+| random_seed | 42 |
+
+### Model Performance
+
+| Evaluation | R² | MAE |
+|---|---:|---:|
+| Original dataset validation | 0.5527 | $34.09 |
+| Original dataset held-out test | 0.5662 | $33.70 |
+| Updated dataset validation (release 1.0.1) | 0.5800 | $32.39 |
+
+The selected production model is stored in W&B as
+`random_forest_export:v5` with the `prod` alias.
+
+### Data Validation
+
+The pipeline includes six automated data validation tests:
+
+Expected column names
+Valid neighborhood names
+Geographic boundaries
+Neighborhood distribution similarity
+Dataset row count
+Accepted rental price range
+
+All six validation tests passed following the final corrections.
+
+The original cleaned dataset is identified using the `reference` alias.
+
+### Pipeline Releases
+
+1.0.0: Initial completed machine learning pipeline.
+1.0.1: Added geographic outlier filtering to resolve validation
+  failures encountered with sample2.csv.
+1.0.2: Updated the reference artifact alias and row-count validation.
+
+### Running the Final Release
+
+```bash
+mlflow run https://github.com/estrze2/Project-Build-an-ML-Pipeline-Starter.git -v 1.0.2 -P hydra_options="etl.sample=sample2.csv"
+```
+
+### Project Links
+
+- [GitHub Repository](https://github.com/estrze2/Project-Build-an-ML-Pipeline-Starter)
+- [Weights & Biases Project](https://wandb.ai/estrze2-western-governors-university/nyc_airbnb)
+- [GitHub Releases](https://github.com/estrze2/Project-Build-an-ML-Pipeline-Starter/releases)
+
+---
+
 ## Table of contents
 
 - [Preliminary steps](#preliminary-steps)
