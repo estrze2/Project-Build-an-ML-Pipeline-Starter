@@ -55,15 +55,14 @@ def go(config: DictConfig):
                 "main",
                 env_manager="conda",
                 parameters={
-                    "input_artifact": "sample.csv:latest",
-                    "output_artifact": "clean_sample.csv",
-                    "output_type": "clean_sample",
-                    "output_description": "Data with outliers removed and dates converted",
+                    "input_artifact": config["etl"]["input_artifact"],
+                    "output_artifact": config["etl"]["output_artifact"],
+                    "output_type": config["etl"]["output_type"],
+                    "output_description": config["etl"]["output_description"],
                     "min_price": config["etl"]["min_price"],
                     "max_price": config["etl"]["max_price"]
                 },
             )
-
         if "data_check" in active_steps:
             _ = mlflow.run(
                 "src/data_check",
