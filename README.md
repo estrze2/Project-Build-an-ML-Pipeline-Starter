@@ -56,7 +56,15 @@ Git and GitHub
 | Updated dataset validation (release 1.0.1) | 0.5800 | $32.39 |
 
 The selected production model is stored in W&B as
-`random_forest_export:v5` with the `prod` alias.
+`model_export:v0` with the `prod` alias.
+
+The model artifact is named `model_export` and uses the
+`model_export` artifact type. It contains the serialized
+MLflow sklearn model.
+
+The corrected model reproduces the best-performing model
+from the original Hydra hyperparameter optimization, with
+identical validation and held-out test performance.
 
 ### Data Validation
 
@@ -79,6 +87,7 @@ The original cleaned dataset is identified using the `reference` alias.
 1.0.1: Added geographic outlier filtering to resolve validation
   failures encountered with sample2.csv.
 1.0.2: Updated the reference artifact alias and row-count validation.
+1.0.3: Corrected the W&B model artifact name to model_export updated the production model reference, and verified identical model performance.
 
 ### Running the Final Release
 
